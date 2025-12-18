@@ -1,0 +1,223 @@
+import React, { useState } from 'react';
+import { 
+  Calendar, 
+  Tent, 
+  Zap, 
+  MapPin, 
+  AlertTriangle, 
+  Truck, 
+  Layout, 
+  Clock,
+  CheckCircle2,
+  Info,
+  ChevronRight,
+  Monitor,
+  ShieldAlert
+} from 'lucide-react';
+
+const SetupPlanInfographic = () => {
+  const [activeStep, setActiveStep] = useState(0);
+
+  const timelineData = [
+    {
+      period: "22 - 23 ธ.ค. 68",
+      title: "เตรียมความพร้อม & ประชาสัมพันธ์",
+      icon: <Info className="w-6 h-6" />,
+      color: "bg-blue-500",
+      items: [
+        { task: "ติดตั้งป้ายประชาสัมพันธ์ รอบรั้วมหาวิทยาลัย", detail: "ขนาด 3x8ม. (5 แผ่น) และ 3x6ม. (5 แผ่น)" }
+      ],
+      caution: "เริ่มแจ้งเตือนการปิดถนนเส้นหลัก (ตั้งแต่วันที่ 5 ม.ค. เป็นต้นไป)"
+    },
+    {
+      period: "2 - 11 ม.ค. 69",
+      title: "งานโครงสร้าง & ระบบไฟฟ้าหลัก",
+      icon: <Zap className="w-6 h-6" />,
+      color: "bg-yellow-500",
+      items: [
+        { task: "ติดตั้งเต็นท์ 4x12, 4x8 และงานไฟฟ้า", detail: "โซนต้นไม้ / สินค้าโรงงาน / ไฟประดับรอบ มก." },
+        { task: "ช่วงเวลาปฏิบัติงาน", detail: "08:00 - 17:00 น. (ทุกวัน)" }
+      ],
+      warning: "ตรวจสอบโหลดไฟ 1,500A และเตรียม Generator ให้พร้อมก่อนร้านค้าเข้า"
+    },
+    {
+      period: "5 - 8 ม.ค. 69",
+      title: "ติดตั้งเต็นท์ร้านค้า & โครงสร้างโดม",
+      icon: <Tent className="w-6 h-6" />,
+      color: "bg-orange-500",
+      isCritical: true,
+      items: [
+        { task: "ติดตั้งเต็นท์โดม 8x200 และเต็นท์โซนต่างๆ", detail: "โซน มก. / โซน A1-A2 / โซนนักศึกษา" },
+        { task: "ช่วงเวลาปฏิบัติงาน", detail: "08:00 - 17:00 น. (เร่งงานโครงสร้างโดม)" }
+      ],
+      critical: "📌 เริ่มปิดถนนตั้งแต่วันที่ 5 ม.ค. (ห้ามรถผ่านบริเวณลงโครงสร้าง)"
+    },
+    {
+      period: "11 - 24 ม.ค. 69",
+      title: "ช่วงงานแฟร์ & การรื้อถอน",
+      icon: <Layout className="w-6 h-6" />,
+      color: "bg-emerald-600",
+      items: [
+        { task: "11-12 ม.ค.: ร้านค้าเข้าเซทอัพ & ติดตั้งเวที", detail: "เตรียมความพร้อมวันสุดท้ายก่อนเริ่มงาน" },
+        { task: "18-24 ม.ค.: รื้อถอน & เคลียร์พื้นที่", detail: "รื้อถอนโครงสร้างทั้งหมดและทำความสะอาด" }
+      ],
+      critical: "📌 ถนนจะถูกปิดต่อเนื่องจนถึงวันที่ 24 ม.ค. (หลังรื้อถอนเสร็จ)"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-slate-50 p-4 md:p-8 font-sans text-slate-800">
+      <div className="max-w-5xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-10">
+          <div className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 px-4 py-1 rounded-full text-sm font-bold mb-4">
+            <Clock className="w-4 h-4" /> เวลาปฏิบัติงาน: 08:00 - 17:00 น.
+          </div>
+          <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">แผนการติดตั้งและ Setup งานเกษตรแฟร์</h1>
+          <p className="text-slate-500 text-lg">Timeline สรุปงานโครงสร้างและมาตรการปิดถนน</p>
+        </div>
+
+        {/* Road Closure Banner */}
+        <div className="bg-rose-600 text-white p-4 rounded-xl shadow-lg mb-10 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="bg-white/20 p-2 rounded-lg">
+              <ShieldAlert className="w-8 h-8" />
+            </div>
+            <div>
+              <p className="font-bold text-lg leading-tight text-white">ประกาศปิดการจราจร (พื้นที่ติดตั้งโดม)</p>
+              <p className="text-rose-100 text-sm italic">ต่อเนื่อง 20 วัน เพื่อความปลอดภัยในการทำงาน</p>
+            </div>
+          </div>
+          <div className="bg-white text-rose-600 px-6 py-2 rounded-full font-black text-xl">
+            5 ม.ค. - 24 ม.ค. 69
+          </div>
+        </div>
+
+        {/* Timeline Desktop View */}
+        <div className="relative hidden md:block mb-12 px-10">
+          <div className="absolute top-1/2 left-0 w-full h-1 bg-slate-200 -translate-y-1/2 z-0"></div>
+          <div className="flex justify-between relative z-10">
+            {timelineData.map((step, index) => (
+              <button 
+                key={index}
+                onClick={() => setActiveStep(index)}
+                className={`flex flex-col items-center group transition-all duration-300 ${activeStep === index ? 'scale-110' : 'opacity-70 hover:opacity-100'}`}
+              >
+                <div className={`w-14 h-14 rounded-full flex items-center justify-center text-white shadow-lg mb-4 transition-all ${activeStep === index ? step.color + ' ring-4 ring-white' : 'bg-slate-400'}`}>
+                  {step.icon}
+                </div>
+                <div className={`px-3 py-1 rounded-md shadow-sm border transition-colors ${activeStep === index ? 'bg-white border-slate-200' : 'bg-slate-50 border-transparent'}`}>
+                  <p className="text-xs font-bold text-slate-600">{step.period}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Selected Step Detail Card */}
+        <div className="bg-white rounded-3xl shadow-xl overflow-hidden mb-8 border border-slate-100">
+          <div className={`p-6 text-white flex justify-between items-center ${timelineData[activeStep].color} transition-colors duration-500`}>
+            <div className="flex items-center gap-4">
+              <div className="p-3 bg-white/20 rounded-2xl backdrop-blur-md">
+                {timelineData[activeStep].icon}
+              </div>
+              <div>
+                <span className="text-sm font-bold opacity-80 uppercase tracking-wider">{timelineData[activeStep].period}</span>
+                <h2 className="text-2xl font-bold leading-tight">{timelineData[activeStep].title}</h2>
+              </div>
+            </div>
+          </div>
+          
+          <div className="p-6 md:p-8 bg-gradient-to-b from-white to-slate-50">
+            <div className="grid md:grid-cols-2 gap-8">
+              <div>
+                <h3 className="text-lg font-bold mb-4 flex items-center gap-2 text-slate-700 border-b border-slate-200 pb-2">
+                  <CheckCircle2 className="text-emerald-500 w-5 h-5" /> กิจกรรมดำเนินการ
+                </h3>
+                <ul className="space-y-4">
+                  {timelineData[activeStep].items.map((item, i) => (
+                    <li key={i} className="flex gap-4 p-3 rounded-xl bg-white border border-slate-100 shadow-sm">
+                      <div className="mt-1 w-2 h-2 rounded-full bg-slate-300 shrink-0"></div>
+                      <div>
+                        <p className="font-bold text-slate-800 leading-tight">{item.task}</p>
+                        <p className="text-sm text-slate-500 mt-1">{item.detail}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="space-y-4">
+                {timelineData[activeStep].critical && (
+                  <div className="bg-rose-50 border-l-4 border-rose-500 p-4 rounded-r-xl shadow-sm">
+                    <div className="flex items-center gap-2 text-rose-700 font-bold mb-1 uppercase text-xs tracking-tighter">
+                      <AlertTriangle className="w-4 h-4 text-rose-500" /> พื้นที่ควบคุมพิเศษ
+                    </div>
+                    <p className="text-rose-800 font-medium text-sm">{timelineData[activeStep].critical}</p>
+                  </div>
+                )}
+                
+                {timelineData[activeStep].warning && (
+                  <div className="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl shadow-sm">
+                    <div className="flex items-center gap-2 text-amber-700 font-bold mb-1 uppercase text-xs">
+                      <Zap className="w-4 h-4" /> ข้อควรระวังงานระบบ
+                    </div>
+                    <p className="text-amber-800 font-medium text-sm">{timelineData[activeStep].warning}</p>
+                  </div>
+                )}
+
+                {timelineData[activeStep].caution && (
+                  <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-xl shadow-sm">
+                    <div className="flex items-center gap-2 text-blue-700 font-bold mb-1 uppercase text-xs">
+                      <Info className="w-4 h-4" /> แนะนำเพิ่มเติม
+                    </div>
+                    <p className="text-blue-800 font-medium text-sm">{timelineData[activeStep].caution}</p>
+                  </div>
+                )}
+
+                <div className="bg-slate-200/50 p-4 rounded-xl border border-dashed border-slate-300">
+                  <div className="flex items-center justify-between text-slate-500">
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase">
+                      <Clock className="w-3 h-3" /> แผนงานรายวัน
+                    </div>
+                    <span className="text-xs font-bold bg-slate-500 text-white px-2 py-0.5 rounded">08:00 - 17:00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Navigation */}
+        <div className="md:hidden flex overflow-x-auto gap-3 pb-6 no-scrollbar">
+          {timelineData.map((step, index) => (
+            <button 
+              key={index}
+              onClick={() => setActiveStep(index)}
+              className={`shrink-0 px-5 py-2 rounded-2xl text-sm font-bold shadow-sm transition-all border ${activeStep === index ? `${step.color} text-white border-transparent` : 'bg-white text-slate-500 border-slate-200'}`}
+            >
+              {step.period.split(' ')[0]} {step.period.split(' ')[1]}
+            </button>
+          ))}
+        </div>
+
+        {/* Disassembly / Road Open Footer */}
+        <div className="bg-slate-800 text-slate-300 p-6 rounded-2xl flex flex-col md:flex-row items-center gap-6">
+           <div className="bg-emerald-500/20 p-4 rounded-full">
+              <Truck className="text-emerald-400 w-10 h-10" />
+           </div>
+           <div className="flex-1 text-center md:text-left">
+              <h4 className="text-white font-bold text-lg">การเปิดเส้นทางจราจรปกติ</h4>
+              <p className="text-sm opacity-80 italic">ถนนจะเปิดให้ใช้งานปกติอีกครั้งในวันที่ 25 มกราคม 2569 หลังจากเคลียร์พื้นที่รื้อถอน (18-24 ม.ค.) เรียบร้อยแล้ว</p>
+           </div>
+           <div className="bg-white/10 px-4 py-2 rounded-lg border border-white/20">
+              <span className="text-xs block opacity-60 uppercase font-bold text-center">Status</span>
+              <span className="font-bold text-white">DISASSEMBLY PHASE</span>
+           </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default SetupPlanInfographic;
